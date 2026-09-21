@@ -407,3 +407,44 @@ pub fn Separator(props: SeparatorProps) -> View {
 pub fn separator(orientation: impl Into<OptClass>) -> View {
     Separator(SeparatorProps { orientation: orientation.into(), ..Default::default() })
 }
+
+/// Properties for the CodeBlock component.
+#[derive(Default)]
+pub struct CodeBlockProps {
+    /// The code content to display.
+    pub code: String,
+    /// Optional programming language indicator.
+    pub language: OptClass,
+    /// Custom class to append.
+    pub class: OptClass,
+    pub children: Vec<View>,
+}
+
+/// Renders a CodeBlock component.
+#[allow(non_snake_case)]
+pub fn CodeBlock(props: CodeBlockProps) -> View {
+    let mut class_str = "tl-codeblock font-mono text-xs p-4 rounded bg-muted/40 border border-border overflow-x-auto whitespace-pre block text-foreground".to_string();
+    if let Some(c) = props.class.0 {
+        class_str.push(' ');
+        class_str.push_str(&c);
+    }
+    let mut code_elem = element("code");
+    if let Some(lang) = props.language.0 {
+        code_elem = code_elem.attr("class", format!("language-{}", lang));
+    }
+    code_elem = code_elem.child(text(props.code));
+
+    element("pre")
+        .attr("class", class_str)
+        .child(code_elem)
+        .into_view()
+}
+
+pub fn code_block(code: impl Into<String>, language: impl Into<OptClass>) -> View {
+    CodeBlock(CodeBlockProps {
+        code: code.into(),
+        language: language.into(),
+        ..Default::default()
+    })
+}
+

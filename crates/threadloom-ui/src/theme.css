@@ -580,3 +580,17 @@ input[type="range"].tl-slider-native:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 3px var(--ring);
 }
 
+/* CodeBlock */
+.tl-codeblock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background-color: var(--secondary);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+

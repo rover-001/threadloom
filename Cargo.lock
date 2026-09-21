@@ -650,6 +650,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "axumatic"
+version = "0.1.0"
+dependencies = [
+ "actix-files",
+ "actix-web",
+ "dotenvy",
+ "env_logger",
+ "futures-util",
+ "js-sys",
+ "log",
+ "reqwasm",
+ "serde",
+ "serde_json",
+ "threadloom",
+ "threadloom-core",
+ "threadloom-desktop",
+ "threadloom-dom",
+ "threadloom-macro",
+ "threadloom-scheduler",
+ "threadloom-server",
+ "threadloom-ui",
+ "tokio",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
 name = "base64"
 version = "0.21.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
