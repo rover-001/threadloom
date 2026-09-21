@@ -61,8 +61,6 @@ enum Commands {
     Mcp,
     /// Update distaff to the latest version
     Update,
-    /// Show help information
-    Help,
 }
 
 #[derive(Subcommand)]
@@ -995,10 +993,6 @@ cargo build --bin index --features lambda --release --target-dir target/vercel
                     eprintln!("Failed to update distaff.");
                 }
             }
-        }
-        Commands::Help => {
-            use clap::CommandFactory;
-            Cli::command().print_help()?;
         }
     }
 
