@@ -316,4 +316,18 @@ mod tests {
         assert!(html.contains("md:col-span-2"));
         assert!(html.contains("Body content"));
     }
+
+    #[test]
+    fn test_logpanel_component() {
+        let lp = LogPanel(LogPanelProps {
+            title: "Build Output".into(),
+            lines: vec!["Compiling axumatic v0.1.0".into(), "Finished dev".into()],
+            ..Default::default()
+        });
+        let html = render_to_string(&lp);
+        assert!(html.contains("tl-logpanel"));
+        assert!(html.contains("Build Output"));
+        assert!(html.contains("Compiling axumatic v0.1.0"));
+        assert!(html.contains("Finished dev"));
+    }
 }

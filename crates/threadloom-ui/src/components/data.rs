@@ -448,3 +448,56 @@ pub fn code_block(code: impl Into<String>, language: impl Into<OptClass>) -> Vie
     })
 }
 
+/// Properties for the LogPanel component.
+#[derive(Default)]
+pub struct LogPanelProps {
+    /// Optional header title text (e.g. "Build Logs", "Terminal").
+    pub title: OptClass,
+    /// Vector of individual log lines.
+    pub lines: Vec<String>,
+    /// Or raw text output.
+    pub content: String,
+    /// Custom CSS class.
+    pub class: OptClass,
+    pub children: Vec<View>,
+}
+
+/// Renders a scrolling LogPanel / Console component.
+#[allow(non_snake_case)]
+pub fn LogPanel(props: LogPanelProps) -> View {
+    let mut class_str = "tl-logpanel font-mono text-xs rounded bg-muted/40 border border-border overflow-hidden".to_string();
+    if let Some(c) = props.class.0 {
+        class_str.push(' ');
+        class_str.push_str(&c);
+    }
+    let mut container = element("div").attr("class", class_str);
+
+    if let Some(title) = props.title.0 {
+        let header = element("div")
+            .attr("class", "tl-logpanel-header px-3 py-1.5 bg-muted border-b border-border text-xs font-semibold text-muted-foreground flex items-center justify-between")
+            .child(text(title));
+        container = container.child(header);
+    }
+
+    let mut content_box = element("div").attr("class", "tl-logpanel-content p-3 overflow-y-auto max-h-64 whitespace-pre-wrap leading-relaxed text-foreground");
+    if !props.lines.is_empty() {
+        for line in props.lines {
+            content_box = content_box.child(element("div").attr("class", "tl-logpanel-line").child(text(line)));
+        }
+    } else if !props.content.is_empty() {
+        content_box = content_box.child(text(props.content));
+    }
+    for child in props.children {
+        content_box = content_box.child(child);
+    }
+
+    container.child(content_box).into_view()
+}
+
+pub fn log_panel(lines: Vec<String>) -> View {
+    LogPanel(LogPanelProps {
+        lines,
+        ..Default::default()
+    })
+}
+
