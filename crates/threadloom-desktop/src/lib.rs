@@ -73,7 +73,18 @@ pub fn run_desktop(config: DesktopConfig) -> wry::Result<()> {
 
     let window = window_builder.build(&event_loop).unwrap();
 
+    #[cfg(not(target_os = "linux"))]
     let mut builder = WebViewBuilder::new(&window);
+    #[cfg(target_os = "linux")]
+    let mut builder = {
+        use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
+        if let Some(vbox) = window.default_vbox() {
+            WebViewBuilder::new_gtk(vbox)
+        } else {
+            WebViewBuilder::new_gtk(window.gtk_window())
+        }
+    };
     
     if let Some(url) = config.dev_url {
         builder = builder.with_url(&url);
