@@ -6,6 +6,15 @@ pub use threadloom_macro::{threadloom, server, wasm_main};
 pub use threadloom_server as server_types;
 
 #[cfg(not(target_arch = "wasm32"))]
+pub mod window {
+    pub fn minimize() {}
+    pub fn maximize() {}
+    pub fn toggle_maximize() {}
+    pub fn close() {}
+    pub fn drag() {}
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 #[inline]
 pub fn __consume<T>(_: T) {}
 

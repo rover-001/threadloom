@@ -583,9 +583,9 @@ input[type="range"].tl-slider-native:focus-visible::-webkit-slider-thumb {
 /* CodeBlock */
 .tl-codeblock {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  background-color: var(--secondary);
-  color: var(--foreground);
-  border: 1px solid var(--border);
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #1e293b;
   border-radius: var(--radius);
   padding: 1rem;
   overflow-x: auto;
@@ -596,8 +596,8 @@ input[type="range"].tl-slider-native:focus-visible::-webkit-slider-thumb {
 /* LogPanel */
 .tl-logpanel {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  background-color: var(--secondary);
-  border: 1px solid var(--border);
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
   border-radius: var(--radius);
   overflow: hidden;
   font-size: 0.8125rem;
@@ -605,11 +605,11 @@ input[type="range"].tl-slider-native:focus-visible::-webkit-slider-thumb {
 
 .tl-logpanel-header {
   padding: 0.375rem 0.75rem;
-  background-color: var(--muted);
-  border-bottom: 1px solid var(--border);
+  background-color: #1e293b;
+  border-bottom: 1px solid #334155;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--muted-foreground);
+  color: #94a3b8;
 }
 
 .tl-logpanel-content {
@@ -617,7 +617,7 @@ input[type="range"].tl-slider-native:focus-visible::-webkit-slider-thumb {
   overflow-y: auto;
   max-height: 16rem;
   line-height: 1.45;
-  color: var(--foreground);
+  color: #f8fafc;
   white-space: pre-wrap;
   word-break: break-word;
 }

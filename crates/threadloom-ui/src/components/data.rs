@@ -423,7 +423,7 @@ pub struct CodeBlockProps {
 /// Renders a CodeBlock component.
 #[allow(non_snake_case)]
 pub fn CodeBlock(props: CodeBlockProps) -> View {
-    let mut class_str = "tl-codeblock font-mono text-xs p-4 rounded bg-muted/40 border border-border overflow-x-auto whitespace-pre block text-foreground".to_string();
+    let mut class_str = "tl-codeblock font-mono text-xs p-4 rounded bg-[#0f172a] border border-[#1e293b] overflow-x-auto whitespace-pre block text-slate-100 shadow-inner".to_string();
     if let Some(c) = props.class.0 {
         class_str.push(' ');
         class_str.push_str(&c);
@@ -465,7 +465,7 @@ pub struct LogPanelProps {
 /// Renders a scrolling LogPanel / Console component.
 #[allow(non_snake_case)]
 pub fn LogPanel(props: LogPanelProps) -> View {
-    let mut class_str = "tl-logpanel font-mono text-xs rounded bg-muted/40 border border-border overflow-hidden".to_string();
+    let mut class_str = "tl-logpanel font-mono text-xs rounded bg-[#0f172a] border border-[#1e293b] overflow-hidden text-slate-100 shadow-inner".to_string();
     if let Some(c) = props.class.0 {
         class_str.push(' ');
         class_str.push_str(&c);
@@ -474,7 +474,7 @@ pub fn LogPanel(props: LogPanelProps) -> View {
 
     if let Some(title) = props.title.0 {
         let header = element("div")
-            .attr("class", "tl-logpanel-header px-3 py-1.5 bg-muted border-b border-border text-xs font-semibold text-muted-foreground flex items-center justify-between")
+            .attr("class", "tl-logpanel-header px-3 py-1.5 bg-[#1e293b] border-b border-[#334155] text-xs font-semibold text-slate-300 flex items-center justify-between")
             .child(text(title));
         container = container.child(header);
     }

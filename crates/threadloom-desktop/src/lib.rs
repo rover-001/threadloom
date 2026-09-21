@@ -1,11 +1,20 @@
 #![allow(warnings)]
 use tao::{
     event::{Event, WindowEvent},
-    event_loop::{ControlFlow, EventLoop},
+    event_loop::{ControlFlow, EventLoop, EventLoopBuilder},
     window::{WindowBuilder, Icon},
 };
 use wry::{WebViewBuilder, http::{Response, header::CONTENT_TYPE}};
 use std::path::PathBuf;
+
+#[derive(Debug, Clone)]
+pub enum WindowAction {
+    Minimize,
+    Maximize,
+    ToggleMaximize,
+    Close,
+    Drag,
+}
 
 #[derive(Clone)]
 pub struct DesktopConfig {
@@ -13,6 +22,9 @@ pub struct DesktopConfig {
     pub width: u32,
     pub height: u32,
     pub resizable: bool,
+    pub decorations: bool,
+    pub transparent: bool,
+    pub background_color: Option<(u8, u8, u8, u8)>,
     pub dev_url: Option<String>,
     pub prod_dir: Option<PathBuf>,
     pub icon_path: Option<PathBuf>,
@@ -26,6 +38,9 @@ impl Default for DesktopConfig {
             width: 800,
             height: 600,
             resizable: true,
+            decorations: true,
+            transparent: false,
+            background_color: Some((11, 15, 23, 255)),
             dev_url: None,
             prod_dir: None,
             icon_path: None,
@@ -35,11 +50,16 @@ impl Default for DesktopConfig {
 }
 
 pub fn run_desktop(config: DesktopConfig) -> wry::Result<()> {
-    let event_loop = EventLoop::new();
+    let mut event_loop_builder = EventLoopBuilder::<WindowAction>::with_user_event();
+    let event_loop: EventLoop<WindowAction> = event_loop_builder.build();
+    let proxy = event_loop.create_proxy();
+
     let mut window_builder = WindowBuilder::new()
         .with_title(&config.title)
         .with_inner_size(tao::dpi::LogicalSize::new(config.width, config.height))
-        .with_resizable(config.resizable);
+        .with_resizable(config.resizable)
+        .with_decorations(config.decorations)
+        .with_transparent(config.transparent);
 
     if let Some(path) = &config.icon_path {
         let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
@@ -119,28 +139,81 @@ pub fn run_desktop(config: DesktopConfig) -> wry::Result<()> {
         builder = builder.with_html("<html><body>No dev_url or prod_dir provided.</body></html>");
     }
 
+    if let Some(color) = config.background_color {
+        builder = builder.with_background_color(color);
+    } else {
+        builder = builder.with_background_color((11, 15, 23, 255));
+    }
+
     builder = builder.with_new_window_req_handler(|uri| {
         let _ = open::that(&uri);
         false
     });
 
-    if let Some(handler) = config.ipc_handler {
-        builder = builder.with_ipc_handler(move |req| {
-            handler(req.body().clone());
-        });
-    }
+    let proxy_for_ipc = proxy.clone();
+    let custom_ipc = config.ipc_handler.clone();
+    builder = builder.with_ipc_handler(move |req| {
+        let body = req.body().clone();
+        let mut handled = false;
+        if let Ok(val) = serde_json::from_str::<serde_json::Value>(&body) {
+            if val.get("type").and_then(|t| t.as_str()) == Some("threadloom:window") {
+                if let Some(action) = val.get("action").and_then(|a| a.as_str()) {
+                    match action {
+                        "minimize" => { let _ = proxy_for_ipc.send_event(WindowAction::Minimize); handled = true; }
+                        "maximize" => { let _ = proxy_for_ipc.send_event(WindowAction::Maximize); handled = true; }
+                        "toggle_maximize" => { let _ = proxy_for_ipc.send_event(WindowAction::ToggleMaximize); handled = true; }
+                        "close" => { let _ = proxy_for_ipc.send_event(WindowAction::Close); handled = true; }
+                        "drag" => { let _ = proxy_for_ipc.send_event(WindowAction::Drag); handled = true; }
+                        _ => {}
+                    }
+                }
+            }
+        }
+        if !handled {
+            match body.trim() {
+                "window:minimize" | "minimize" => { let _ = proxy_for_ipc.send_event(WindowAction::Minimize); handled = true; }
+                "window:maximize" | "maximize" => { let _ = proxy_for_ipc.send_event(WindowAction::Maximize); handled = true; }
+                "window:toggle_maximize" | "toggle_maximize" => { let _ = proxy_for_ipc.send_event(WindowAction::ToggleMaximize); handled = true; }
+                "window:close" | "close" => { let _ = proxy_for_ipc.send_event(WindowAction::Close); handled = true; }
+                "window:drag" | "drag" => { let _ = proxy_for_ipc.send_event(WindowAction::Drag); handled = true; }
+                _ => {}
+            }
+        }
+        if !handled {
+            if let Some(handler) = &custom_ipc {
+                handler(body);
+            }
+        }
+    });
 
     let _webview = builder.build()?;
 
     event_loop.run(move |event, _, control_flow| {
         *control_flow = ControlFlow::Wait;
 
-        if let Event::WindowEvent {
-            event: WindowEvent::CloseRequested,
-            ..
-        } = event
-        {
-            *control_flow = ControlFlow::Exit;
+        match event {
+            Event::UserEvent(WindowAction::Close) => {
+                *control_flow = ControlFlow::Exit;
+            }
+            Event::UserEvent(WindowAction::Minimize) => {
+                window.set_minimized(true);
+            }
+            Event::UserEvent(WindowAction::Maximize) => {
+                window.set_maximized(true);
+            }
+            Event::UserEvent(WindowAction::ToggleMaximize) => {
+                window.set_maximized(!window.is_maximized());
+            }
+            Event::UserEvent(WindowAction::Drag) => {
+                let _ = window.drag_window();
+            }
+            Event::WindowEvent {
+                event: WindowEvent::CloseRequested,
+                ..
+            } => {
+                *control_flow = ControlFlow::Exit;
+            }
+            _ => {}
         }
-    });
+    })
 }

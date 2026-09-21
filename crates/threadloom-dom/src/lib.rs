@@ -7,6 +7,7 @@ pub use web_sys;
 
 pub mod storage;
 pub mod ws;
+pub mod window;
 
 pub(crate) mod globals;
 pub(crate) mod events;
