@@ -68,14 +68,14 @@ Desktop and Android are newer, actively developed targets — expect the API sur
 # Install the CLI
 cargo install distaff
 
-# Create a new project
-distaff new my-app
+# Create a new project (interactive)
+distaff init
 cd my-app
 
 # Run it (hot reload included)
 distaff run              # web
 distaff run --desktop    # desktop
-distaff run --android    # android
+distaff run --android    # android (adb reverse + hot reload)
 ```
 
 ---
@@ -122,7 +122,7 @@ All of them take the same call-style syntax — `Component(prop=value, ...) { ch
 ### Web → Vercel (serverless)
 
 ```bash
-distaff build --vercel
+distaff build vercel
 vercel deploy
 ```
 
@@ -131,9 +131,24 @@ API routes are automatically wrapped in Vercel's serverless runtime — no manua
 ### Web → Native Actix Web server
 
 ```bash
-distaff build
+distaff build web
 ./target/release/my-app
 ```
+
+### Android → Standalone APK (embedded frontend)
+
+```bash
+# Development: host dev server + adb reverse + hot reload
+distaff run --android
+
+# Production: embed dist/ into the APK, no dev server or adb reverse needed
+distaff build android
+# -> android/app/build/outputs/apk/release/
+```
+
+The production build compiles the frontend with `rust-embed` into the native library and serves it in-process through the `threadloom://localhost/` custom protocol with SPA fallback to `index.html`. `distaff` generates/patches the Android Gradle project, Cargo manifest, and `src/lib.rs` glue automatically; re-running is safe. Set `THREADLOOM_ANDROID_PACKAGE=com.example.app` before the first Android setup to choose a custom package name (default `com.threadloom.app`).
+
+Android build prerequisites: Android SDK/NDK (`ANDROID_HOME`/`NDK_HOME`), the Rust Android target (e.g. `rustup target add aarch64-linux-android`), `cargo-ndk`, Gradle, and JDK 17. See [`crates/threadloom-android/README.md`](./crates/threadloom-android/README.md) and [`crates/distaff/README.md`](./crates/distaff/README.md).
 
 ---
 

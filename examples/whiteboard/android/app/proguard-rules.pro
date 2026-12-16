@@ -1,0 +1,2 @@
+-keep class com.threadloom.app.** { *; }
+-keepclasseswithmembernames class * { native <methods>; }

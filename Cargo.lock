@@ -1622,7 +1622,7 @@ dependencies = [
 
 [[package]]
 name = "distaff"
-version = "0.1.32"
+version = "0.1.33"
 dependencies = [
  "anyhow",
  "axum 0.7.9",
@@ -1646,6 +1646,7 @@ dependencies = [
  "threadloom-mcp",
  "tokio",
  "tokio-tungstenite 0.21.0",
+ "toml 0.8.2",
  "tower-http 0.5.2",
  "tracing",
  "tracing-subscriber",
@@ -6202,11 +6203,11 @@ dependencies = [
 
 [[package]]
 name = "threadloom-android"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "mime_guess",
+ "rust-embed",
  "tao",
- "tokio",
  "wry 0.45.0",
 ]
 
@@ -7454,6 +7455,7 @@ dependencies = [
  "libsql",
  "log",
  "reqwasm",
+ "rust-embed",
  "serde",
  "serde_json",
  "threadloom",

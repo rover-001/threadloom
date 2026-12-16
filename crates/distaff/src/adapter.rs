@@ -35,22 +35,39 @@ impl FrameworkAdapter {
     }
 
     pub fn build_command(&self) -> std::process::Command {
+        self.build_command_with_release(false)
+    }
+
+    pub fn build_command_release(&self) -> std::process::Command {
+        self.build_command_with_release(true)
+    }
+
+    fn build_command_with_release(&self, release: bool) -> std::process::Command {
         match self.framework {
             SupportedFramework::Dioxus => {
                 let mut cmd = std::process::Command::new("dx");
                 cmd.arg("build");
+                if release {
+                    cmd.arg("--release");
+                }
                 cmd.env("RUST_LOG", "error");
                 cmd
             }
             SupportedFramework::Leptos => {
                 let mut cmd = std::process::Command::new("cargo");
                 cmd.args(["leptos", "build"]);
+                if release {
+                    cmd.arg("--release");
+                }
                 cmd.env("RUST_LOG", "error");
                 cmd
             }
             SupportedFramework::Yew | SupportedFramework::Threadloom => {
                 let mut cmd = std::process::Command::new("trunk");
                 cmd.arg("build");
+                if release {
+                    cmd.arg("--release");
+                }
                 cmd.env("RUST_LOG", "error");
                 cmd
             }
