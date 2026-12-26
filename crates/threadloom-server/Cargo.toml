@@ -2,7 +2,7 @@
 license = "MIT"
 description = "A meticulously crafted Rust full-stack framework."
 name = "threadloom-server"
-version = "0.1.13"
+version = "0.1.14"
 edition = "2021"
 
 [features]
