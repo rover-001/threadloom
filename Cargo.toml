@@ -9,11 +9,13 @@ members = [
     "crates/threadloom",
     "crates/distaff",
 
-    "crates/threadloom-desktop", "crates/threadloom-ui",
+    "crates/threadloom-desktop",
+    "crates/threadloom-ui",
     "crates/threadloom-android",
     "crates/threadloom-mcp",
-    "examples/*"
-, "benches/framework-benchmarks/leptos-app", ]
+    "examples/*",
+    "benches/framework-benchmarks/leptos-app",
+]
 [profile.dev]
 opt-level = 0
 lto = false

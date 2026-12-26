@@ -21,7 +21,7 @@ path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4.4", features = ["derive"] }
-tokio = { version = "1.32", features = ["full"] }
+tokio = { version = "1.32", features = ["macros", "rt-multi-thread", "process", "signal", "net", "sync", "time"] }
 axum = { version = "0.7", features = ["ws"] }
 tower-http = { version = "0.5", features = ["fs", "cors", "trace", "set-header"] }
 notify = "6.1"
@@ -35,7 +35,7 @@ tokio-tungstenite = "0.21"
 futures-util = "0.3"
 anyhow = "1.0"
 dialoguer = "0.11"
-reqwest = { version = "0.12", features = ["stream"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
 lazy_static = "1.4"
 rust-embed = { version = "8.11.0", features = ["include-exclude"] }
 syn = { version = "2.0.118", features = ["full", "parsing", "visit", "visit-mut"] }
@@ -44,7 +44,7 @@ quote = "1.0.46"
 walkdir = "2.5.0"
 colored = "3.1.1"
 resvg = "0.41.0"
-image = { version = "0.25.10", features = ["ico"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "ico", "jpeg"] }
 threadloom-mcp = { path = "../threadloom-mcp", version = "0.1.0" }
 
 [dev-dependencies]

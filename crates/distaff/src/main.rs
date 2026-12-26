@@ -1524,7 +1524,7 @@ cargo build --bin index --features lambda --release --target-dir target/vercel
 
                         // Add tokio as a direct dep in non-wasm section (needed for #[tokio::main] macro)
                         if !updated_toml.contains("tokio = ") {
-                            let tokio_dep = "tokio = { version = \"1\", features = [\"full\"] }\n";
+                            let tokio_dep = "tokio = { version = \"1\", features = [\"macros\", \"rt-multi-thread\", \"process\", \"signal\", \"net\", \"sync\", \"time\"] }\n";
                             if let Some(idx) = updated_toml.find("[target.'cfg(not(target_arch") {
                                 // find the end of that section header line
                                 if let Some(newline) = updated_toml[idx..].find('\n') {
